@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rayan'a Türkçe öğret</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Rayan's portfolio look: near-black ground, #161616 cards with hairlines, indigo accent, Inter, pills. Dark in both themes. */
+:root{color-scheme:dark;--bg:#0f0f0f;--card:#161616;--in:#1e1e1f;--line:#2b2b2d;--edge:#6a6a72;--ink:#f3f3f4;--soft:#a6a6ae;--acc:#4f5fff;--acct:#8f9aff;--tint:#1a1d38}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:124px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Inter,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acct);outline-offset:3px}
+h1,h2,h3,p{margin:0}p{color:var(--soft)}
+#top{position:sticky;top:0;z-index:3;background:#0f0f0fdd;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.in{max-width:760px;margin:auto;padding-inline:20px}
+#top .in:first-child{display:flex;align-items:center;justify-content:space-between;height:58px}
+#top b{color:var(--acct);font-weight:600;font-size:1.1rem}
+.lang{display:flex;gap:6px}.lang button{border:1px solid var(--line);background:none;border-radius:8px;min-height:40px;padding:0 14px;color:var(--soft);font-weight:500;font-size:.92rem}
+.lang [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:22px}
+#tabs a{flex:none;color:var(--soft);text-decoration:none;font-size:.92rem;padding:11px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+#tabs a.on{color:var(--acct);border-color:var(--acc)}
+#prog{height:2px;background:var(--acc);transform-origin:0 0;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hero{padding-block:44px 12px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border:1px solid #333a78;color:#b9c0ff;border-radius:99px;padding:5px 14px;font-size:.88rem}
+.pill i{width:6px;height:6px;border-radius:50%;background:#3fbf7a}
+h1{font-size:clamp(2rem,7vw,2.75rem);line-height:1.15;letter-spacing:-.025em;font-weight:600;margin:18px 0 12px}h1 span{display:block;color:#6b78ff}
+.hero p{max-width:56ch}
+section{margin-top:44px}
+section>h2{font-size:1.4rem;letter-spacing:-.015em;font-weight:600;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 22px}
+.q{border:0;margin:0;padding:24px 0}.q+.q{border-top:1px solid var(--line)}
+.q h3{font-size:1.04rem;line-height:1.4;font-weight:500;display:flex;gap:10px}
+.q h3 span{color:var(--acct);font-variant-numeric:tabular-nums;flex:none;min-width:1.5em}
+.q p{font-size:.92rem;margin-top:3px}
+.key{display:inline-block;background:var(--tint);color:#b9c0ff;border-radius:99px;font-size:.82rem;padding:1px 10px;margin-bottom:8px}
+.b{margin-top:14px;display:grid;gap:8px}
+textarea,.b input[type=text]{width:100%;background:var(--in);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:48px;display:block;transition:border-color .2s}
+textarea{min-height:92px;resize:vertical;field-sizing:content}
+textarea:focus,.b input[type=text]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px #4f5fff40}
+::placeholder{color:#8f8f98;opacity:1}
+.ln{display:grid;gap:5px;font-size:.95rem}.ln+.ln{margin-top:6px}
+.o{display:grid;gap:8px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o label{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-height:46px;cursor:pointer;line-height:1.35;transition:background-color .18s,border-color .18s}
+.o label:has(:disabled){opacity:.45;cursor:default}.o label:hover{border-color:#4a4a50}.o label:active{background:var(--in)}
+.o label:has(:checked){background:var(--tint);border-color:var(--acc)}
+.o input{appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin:0;border:1.5px solid var(--edge);border-radius:5px;background:none center/13px no-repeat;cursor:pointer}
+.o [type=radio]{border-radius:50%}
+.o input:checked{background-color:var(--acc);border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5 5 9l4.5-5.5'/%3E%3C/svg%3E")}
+.o [type=radio]:checked{background-image:none;box-shadow:inset 0 0 0 4px var(--tint)}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sc label{justify-content:center;font-weight:500;position:relative}.sc input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.sc label:has(:checked){background:var(--acc);color:#fff}.sc label:has(:focus-visible){outline:2px solid var(--acct);outline-offset:3px}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:.88rem;gap:16px}
+#end{margin-block:44px 64px}#end .card{padding:24px 22px;display:grid;gap:14px;justify-items:start}#end h2{margin:0;font-size:1.4rem;font-weight:600;letter-spacing:-.015em}
+#copy{background:var(--acc);color:#fff;border:0;border-radius:9px;font-weight:500;min-height:48px;padding:0 22px;transition:transform .12s ease-out,background-color .2s}#copy:hover{background:#3f4ff0}#copy:active{transform:scale(.97)}#copy:disabled{opacity:.4;cursor:default}
+#say{color:#6fdca0;min-height:1.5em}
+@media(max-width:520px){.card{padding-inline:16px}.two{grid-template-columns:minmax(0,1fr)}.two.s{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header id="top"><div class="in"><b>Rayan</b><div class="lang"><button data-l="0">Türkçe</button><button data-l="1">Français</button></div></div><nav class="in" id="tabs"></nav><div id="prog"></div></header>
+<main class="in">
+<div class="hero"><span class="pill"><i></i><span id="time">10–15 dakika</span></span><h1 id="t">Türkçe öğrenme <span>anketi</span></h1><p id="p">Türkçe öğrenmek için bir uygulama hazırlıyorum. Cevapların, uygulamanın içeriğini belirleyecek. Hiçbir soru zorunlu değil.</p></div>
+<div id="qs"></div>
+<div id="end"><div class="card"><h2 id="et"></h2><p id="ep"></p><button id="copy"></button><p id="say" role="status"></p><textarea id="out" readonly hidden aria-labelledby="ep"></textarea></div></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* Question: k answer key · e export label · q/h question and hint [Turkish, French] · ph placeholder
+   type: text area by default · i:1 one-line · lines several inputs · one radio · many checkboxes (max) · sc 1–5 scale with its two end labels · key:1 most useful */
+const SEC=[
+{n:['Günlük Türkçe','Turc quotidien'],Q:[
+ {k:'city',i:1,e:'Ville ou région',q:['Hangi şehrin veya bölgenin Türkçesini konuşuyorsun?','De quelle ville ou région vient ton turc ?']},
+ {k:'style',e:'Style de langue',q:['Günlük hayatta nasıl konuşursun?','Comment parles-tu au quotidien ?'],one:[['Düzgün, kitaptaki gibi','Soigné, proche du manuel'],['Rahat, günlük dille','Décontracté, langage courant'],['Bol argolu','Avec beaucoup d’argot']]},
+ {k:'phr',key:1,e:'Phrases du quotidien',q:['Bana en sık söylediğin veya söyleyeceğin 5–10 cümleyi yaz.','Écris 5 à 10 phrases que tu me dis, ou me dirais, le plus souvent.'],h:['Her satıra bir cümle.','En turc, une phrase par ligne.'],ph:'Yemek yedin mi?\nEve varınca haber ver'},
+ {k:'ch',key:1,e:'Réponses naturelles',q:['Bu mesajlara nasıl cevap verirsin?','Que répondrais-tu à ces messages ?'],h:['Normalde yazdığın gibi yaz.','En turc, comme tu écris d’habitude.'],lines:[['Günaydın, nasıl uyudun?','Bonjour, bien dormi ?'],['Bugün ne yaptın?','Tu as fait quoi aujourd’hui ?'],['Akşam ne yiyelim?','On mange quoi ce soir ?'],['Çok yoruldum ya.','Je suis crevé.']]},
+ {k:'short',key:1,e:'Raccourcis et argot',q:['Konuşurken veya yazarken hangi kısaltmaları ve argo kelimeleri kullanıyorsun?','Quels raccourcis et mots d’argot utilises-tu à l’oral ou à l’écrit ?'],ph:'ne yapıyorsun → napıyosun\nbir şey → bişey'},
+ {k:'fil',e:'Petits mots fréquents',s:1,q:['Hangi kelimeleri sık kullanıyorsun?','Quels petits mots utilises-tu souvent ?'],many:['yani','işte','şey','hani','ya','valla','aynen','bence']},
+ {k:'emo',e:'Émotions',q:['Mutlu, kızgın ve şaşkın olduğunda ne dersin?','Que dis-tu quand tu es contente, énervée, surprise ?'],lines:[['Mutlu','Contente'],['Kızgın','Énervée'],['Şaşkın','Surprise']]}
+]},
+{n:['Seviyem','Mon niveau'],Q:[
+ {k:'lev',e:'Niveau actuel',q:['Sence şu anki Türkçe seviyem nedir?','Selon toi, quel est mon niveau actuel en turc ?'],one:[['Hiç bilmiyorum','Je pars de zéro'],['Birkaç kelime biliyorum','Je connais quelques mots'],['Basit cümleler kurabiliyorum','Je fais des phrases simples'],['Kısa bir sohbet yapabiliyorum','Je tiens une courte conversation']]},
+ {k:'und',e:'Compréhension orale /5',q:['Türkçe konuştuğunda seni ne kadar anlıyorum?','À quel point je te comprends quand tu parles turc ?'],sc:[['Hiç','Pas du tout'],['Çok iyi','Très bien']]},
+ {k:'pro',e:'Prononciation /5',q:['Telaffuzum nasıl?','Comment est ma prononciation ?'],sc:[['Anlaşılmıyor','Incompréhensible'],['Çok iyi','Très bonne']]},
+ {k:'snd',e:'Sons difficiles',s:1,q:['Hangi sesleri söylemekte zorlanıyorum?','Quels sons ai-je du mal à prononcer ?'],h:['Emin değilsen boş bırak.','Laisse vide si tu n’es pas sûre.'],many:['ı','ö','ü','ğ','r','c / ç','ş','h']},
+ {k:'know',i:1,e:'Mots déjà acquis',q:['Hangi Türkçe kelimeleri zaten doğru kullanıyorum?','Quels mots turcs est-ce que j’utilise déjà correctement ?']},
+ {k:'err',e:'Erreurs actuelles',q:['En sık yaptığım hatalar neler?','Quelles erreurs est-ce que je fais le plus souvent ?']}
+]},
+{n:['Öncelikler','Priorités'],Q:[
+ {k:'sit',e:'Situations prioritaires',max:3,q:['Önce hangi durumları öğrenmeliyim?','Quelles situations dois-je apprendre en premier ?'],h:['En fazla 3 seçenek.','3 choix maximum.'],many:[['Günlük sohbet','Discuter au quotidien'],['Mesajlaşmak','Écrire des messages'],['Sesli mesajları anlamak','Comprendre les vocaux'],['Ailenle konuşmak','Parler avec ta famille'],['Türkiye’de gezmek ve alışveriş yapmak','Voyager et faire des achats en Turquie'],['Dizi ve film anlamak','Comprendre les séries et les films'],['Şaka yapmak','Plaisanter'],['Duygularımı anlatmak','Exprimer mes sentiments']]},
+ {k:'skill',e:'Compétence la plus importante',q:['Senin için en önemli beceri hangisi?','Quelle compétence compte le plus pour toi ?'],one:[['Konuşmak','Parler'],['Dinlediğini anlamak','Comprendre à l’oral'],['Yazmak','Écrire'],['Okumak','Lire']]},
+ {k:'gra',e:'Importance de la grammaire /5',q:['Doğru gramer kullanmam ne kadar önemli?','Est-ce important que ma grammaire soit correcte ?'],sc:[['Önemsiz','Pas important'],['Çok önemli','Très important']]},
+ {k:'top',e:'Sujets de conversation',q:['Benimle hangi konularda Türkçe konuşmak istersin?','De quels sujets aimerais-tu parler en turc avec moi ?'],many:[['Günlük hayat','La vie de tous les jours'],['Yemek','La cuisine'],['Seyahat','Les voyages'],['Müzik','La musique'],['Dizi ve film','Les séries et films'],['Spor','Le sport'],['Okul ve iş','Les études et le travail'],['Gelecek planları','Les projets d’avenir']]},
+ {k:'goal',e:'Objectif à 3 mois',q:['3 ay sonra Türkçe ne yapabilmemi beklersin?','Dans 3 mois, que devrais-je savoir faire en turc ?'],h:['Somut bir örnek ver.','Donne un exemple concret.']}
+]},
+{n:['Aile ve kültür','Famille et culture'],Q:[
+ {k:'fam',e:'Avec sa famille',q:['Ailene nasıl hitap etmeliyim, ilk tanışmada ne söylemeliyim?','Comment m’adresser à ta famille et que dire à la première rencontre ?']},
+ {k:'avoid',e:'À éviter',q:['Türk kültüründe nelerden kaçınmalıyım?','Que dois-je éviter dans la culture turque ?'],h:['Sözler, konular veya davranışlar.','Des mots, des sujets ou des gestes.']},
+ {k:'prov',e:'Expressions et proverbes',q:['Bilmem gereken deyimler veya atasözleri var mı?','Y a-t-il des expressions ou proverbes à connaître ?'],h:['Mümkünse anlamını da yaz.','Avec le sens, si possible.']},
+ {k:'med',e:'Série, film et chansons',q:['Bana bir dizi, bir film ve 5 şarkı öner.','Donne-moi une série, un film et 5 chansons en turc.'],lines:[['Dizi','Série'],['Film','Film'],['1. şarkı','Chanson 1'],['2. şarkı','Chanson 2'],['3. şarkı','Chanson 3'],['4. şarkı','Chanson 4'],['5. şarkı','Chanson 5']]}
+]},
+{n:['Birlikte çalışma','Travailler ensemble'],Q:[
+ {k:'cor',e:'Moment de la correction',q:['Hatalarımı ne zaman düzeltmek istersin?','Quand préfères-tu corriger mes erreurs ?'],one:[['Hemen','Tout de suite'],['Cümlem bitince','À la fin de ma phrase'],['Sadece anlaşılmazsa','Seulement si on ne comprend pas'],['Daha sonra, toplu olarak','Plus tard, en une fois']]},
+ {k:'help',e:'Aide proposée',q:['Bana nasıl yardım edebilirsin?','Comment peux-tu m’aider ?'],many:[['Cümleleri sesli kaydederek','En enregistrant des phrases'],['Yazdıklarımı düzelterek','En corrigeant ce que j’écris'],['Benimle sadece Türkçe konuşarak','En me parlant uniquement en turc'],['Ara sıra sorularımı cevaplayarak','En répondant à mes questions de temps en temps']]},
+ {k:'more',e:'Remarques',q:['Eklemek istediğin başka bir şey var mı?','Souhaites-tu ajouter autre chose ?']}
+]}];
+const Q=SEC.flatMap(s=>s.Q);Q.forEach((q,i)=>q.n=i+1);
+const KEY='cini-tr-1';let S={l:0,a:{}};
+const lab=(c,l=S.l)=>Array.isArray(c)?c[l]:c,X=(t,f)=>S.l?f:t,A=k=>S.a[k],tx=k=>String(A(k)||'').trim(),sel=k=>A(k+'_s')||[];
+const val=q=>{const o=q.one||q.many;return o?sel(q.k).map(i=>lab(o[i],1)).join(' ; '):q.sc?sel(q.k).join(''):q.lines?q.lines.map((c,i)=>tx(q.k+i)&&`${c[0]} → ${tx(q.k+i)}`).filter(Boolean).join('\n'):tx(q.k)};
+const out=()=>'Réponses au questionnaire de turc\n\n'+SEC.map(s=>{const r=s.Q.filter(val);return r.length?'== '+s.n[1]+' ==\n'+r.map(q=>`${q.n}. ${q.e} : ${/\n/.test(val(q))||q.lines?'\n':''}${val(q)}`).join('\n\n'):''}).filter(Boolean).join('\n\n');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function upd(msg=''){const n=Q.filter(val).length;$('#prog').style.transform=`scaleX(${n/Q.length})`;$('#copy').disabled=!n;$('#say').textContent=msg;$('#out').value=out();
+ $('#ep').textContent=X(`${Q.length} sorudan ${n} tanesini cevapladın. Cevapları kopyala ve bana mesaj olarak gönder. Kopyalamadan hiçbir şey gönderilmez.`,`Tu as répondu à ${n} question${n>1?'s':''} sur ${Q.length}. Copie tes réponses et envoie-les-moi par message. Rien n’est envoyé automatiquement.`)}
+const body=q=>{const h=`aria-labelledby="h-${q.k}"`,o=q.one||q.many;
+ if(o)return `<div class="o two ${q.s?'s':''}" role="group" ${h}>${o.map((c,i)=>`<label><input type="${q.one?'radio':'checkbox'}" name="${q.k}" value="${i}" ${sel(q.k).includes(i)?'checked':q.max&&sel(q.k).length>=q.max?'disabled':''}>${lab(c)}</label>`).join('')}</div>`;
+ if(q.sc)return `<div class="o sc" role="radiogroup" ${h}>${[1,2,3,4,5].map(i=>`<label><input type="radio" name="${q.k}" value="${i}" ${sel(q.k).includes(i)?'checked':''}>${i}</label>`).join('')}</div><div class="ends"><span>1 = ${lab(q.sc[0])}</span><span>5 = ${lab(q.sc[1])}</span></div>`;
+ if(q.lines)return q.lines.map((c,i)=>`<label class="ln"><span>${q.k==='ch'?c[0]+(S.l?` <span style="color:var(--soft)">(${c[1]})</span>`:''):lab(c)}</span><input type="text" id="${q.k+i}" value="${esc(A(q.k+i))}" autocomplete="off"></label>`).join('');
+ return q.i?`<input type="text" id="${q.k}" ${h} value="${esc(A(q.k))}" autocomplete="off">`:`<textarea id="${q.k}" ${h} placeholder="${esc(q.ph)}">${esc(A(q.k))}</textarea>`};
+let cur=-1;
+function spy(){let n=-1;$$('section').forEach((s,i)=>{if(s.getBoundingClientRect().top<200)n=i});if(n===cur)return;cur=n;const t=$('#tabs');[...t.children].forEach((a,i)=>a.classList.toggle('on',i===n));if(n>=0)t.scrollTo({left:t.children[n].offsetLeft-t.offsetLeft-20,behavior:'smooth'})}
+addEventListener('scroll',spy,{passive:true});
+function draw(){document.documentElement.lang=X('tr','fr');$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.l));
+ $('#time').textContent=X('10–15 dakika','10 à 15 minutes');$('#t').innerHTML=X('Türkçe öğrenme <span>anketi</span>','Questionnaire <span>pour apprendre le turc</span>');
+ $('#p').textContent=X('Türkçe öğrenmek için bir uygulama hazırlıyorum. Cevapların, uygulamanın içeriğini belirleyecek. Hiçbir soru zorunlu değil.','Je prépare une application pour apprendre le turc. Tes réponses serviront à créer son contenu. Aucune question n’est obligatoire.');
+ $('#et').textContent=X('Cevapları gönder','Envoyer les réponses');$('#copy').textContent=X('Cevapları kopyala','Copier les réponses');
+ $('#tabs').innerHTML=SEC.map((s,i)=>`<a href="#s${i+1}">${lab(s.n)}</a>`).join('');
+ $('#qs').innerHTML=SEC.map((s,i)=>`<section id="s${i+1}"><h2>${lab(s.n)}</h2><div class="card">${s.Q.map(q=>`<div class="q">${q.key?`<span class="key">${X('Öncelikli soru','Question prioritaire')}</span>`:''}<h3 id="h-${q.k}"><span>${q.n}.</span>${lab(q.q)}</h3>${q.h?`<p>${lab(q.h)}</p>`:''}<div class="b">${body(q)}</div></div>`).join('')}</div></section>`).join('');
+ cur=-1;spy();upd()}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='out')return;
+ if(t.name){const q=Q.find(x=>x.k===t.name);S.a[q.k+'_s']=$$(`[name="${q.k}"]:checked`).map(x=>+x.value);if(q.max){const full=sel(q.k).length>=q.max;$$(`[name="${q.k}"]`).forEach(x=>x.disabled=full&&!x.checked)}}
+ else S.a[t.id]=t.value;save();upd()});
+document.addEventListener('click',async e=>{const a=e.target.closest('#tabs a');if(a){e.preventDefault();$(a.hash).scrollIntoView();return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){S.l=+b.dataset.l;save();draw()}
+ else if(b.id==='copy'){let ok=false;try{await navigator.clipboard.writeText(out());ok=true}catch{$('#out').hidden=false;$('#out').focus();$('#out').select();try{ok=document.execCommand('copy')}catch{}}
+  $('#out').hidden=ok;upd(ok?X('Kopyalandı.','Réponses copiées.'):X('Otomatik kopyalama çalışmadı. Aşağıdaki metni seçip kopyala.','La copie automatique n’a pas marché. Sélectionne et copie le texte ci-dessous.'))}});
+function start(d){if(d?.a)S=d;else try{S=JSON.parse(localStorage.getItem(KEY))||S}catch{}draw()}
+start();
+}
+</script>
+</body>
+</html>
