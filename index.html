@@ -238,9 +238,45 @@ input[type=range]{accent-color:var(--red);width:130px}
 .hl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.82rem;color:var(--soft);font-weight:600}.hl span:last-child{display:flex;align-items:center;gap:3px}.hl i{width:12px}
 </style>
 <div id="auth" hidden><div id="authin"></div></div>
+<style>
+#gm{position:fixed;inset:0;z-index:25;background:radial-gradient(100% 45% at 50% -5%,#dbe8ff,transparent 70%) var(--bg);display:flex;flex-direction:column}
+#gmh{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 18px 8px;max-width:640px;width:100%;margin:0 auto}
+#gmh>button{width:44px;height:44px;display:grid;place-items:center;color:var(--soft);border-radius:12px}#gmt{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;margin-right:auto}
+#gms{display:flex;gap:6px}.sp{display:flex;gap:6px;align-items:center;font-weight:700;font-size:.85rem;border-radius:99px;padding:5px 10px}.sp b{font-size:1.05rem}.sp.r{background:#e1ecff;color:#1f5fbf}.sp.i{background:#ffe1ea;color:#d6336c}
+#gmb{flex:1;overflow:auto;width:100%;max-width:640px;margin:0 auto;padding:10px 18px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.gst{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-align:center}
+.glast{text-align:center;font-size:.95rem}.glast b{color:var(--ink)}
+.xb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,360px);margin:0 auto}
+.xc{aspect-ratio:1;border-radius:22px;background:var(--card);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);display:grid;place-items:center}
+.xc:not(:disabled):hover{border-color:#b9c6e8}.xc.xR{color:#2f6fe0}.xc.xI{color:#ff4f87}.mk{width:62%;height:62%;animation:pop .45s var(--spring)}
+.xc.qc{border-color:var(--gold);box-shadow:0 4px 0 var(--gold);animation:pulse 1s ease-in-out infinite}.xc.wl{background:var(--okbg);border-color:var(--ok)}.xc:disabled{cursor:default}
+.gq{padding:16px;display:grid;gap:12px}
+.gend{display:grid;justify-items:center;gap:12px;margin-top:6px}.gend .btn{width:100%}
+.duo{display:grid;gap:12px}.duo-g{grid-template-columns:auto minmax(0,1fr)!important;align-items:center;column-gap:14px}.duo-g i{margin:0!important;grid-row:1/3}
+.gnow{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:start;padding:14px 16px;margin-bottom:12px;background:linear-gradient(135deg,#e1ecff,var(--card) 70%)}
+.gnow b{display:block;font-weight:750}.gnow span{color:var(--soft);font-size:.88rem}.gnow em{font-style:normal;font-weight:800;color:#2f6fe0}
+.gdot{width:12px;height:12px;border-radius:50%;background:#2f8ae0;box-shadow:0 0 0 0 #2f8ae0aa;animation:ping 1.6s infinite}@keyframes ping{70%{box-shadow:0 0 0 10px #2f8ae000}100%{box-shadow:0 0 0 0 #2f8ae000}}
+.balloons{display:flex;justify-content:center;align-items:flex-end;gap:6px;min-height:150px;position:relative}.balloons .lale{margin-left:8px}
+.bl{width:30px;display:grid;justify-items:center;transition:transform .5s var(--spring),opacity .4s}.bl::before{content:"";width:30px;height:38px;border-radius:50% 50% 46% 46%;background:hsl(var(--h) 85% 60%);box-shadow:inset -5px -6px 0 #0000001a}
+.bl i{display:block;width:1.5px;height:60px;background:#9aa3b5}.bl:nth-child(odd){transform:translateY(-14px)}.bl.pop{opacity:0;transform:scale(1.6) translateY(-30px)}
+.ghint{text-align:center}.ghint b{color:var(--ink)}
+.slots2{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.slots2 span{width:34px;height:46px;border-bottom:3px solid var(--ink);display:grid;place-items:center;font-size:1.5rem;font-weight:800;text-transform:lowercase}
+.slots2 .on{color:var(--tq);animation:pop .4s var(--spring)}.slots2 .ghost2{color:var(--bad);opacity:.7}.slots2 .sp2{border:0;width:14px}
+.kb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.kb button{min-height:46px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line);font-weight:750;font-size:1.05rem}
+.kb .ok{background:var(--okbg);border-color:var(--ok);color:var(--okd)}.kb .no{background:var(--in);color:var(--soft);opacity:.5}
+.tring{width:150px;height:150px;margin:0 auto;position:relative}.tring svg{width:100%;height:100%;transform:rotate(-90deg)}.tring circle{fill:none;stroke-width:10}.tb{stroke:var(--in)}.tf{stroke:var(--tq);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+.tring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.tring b{font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.tring span{color:var(--soft);font-weight:600;font-size:.85rem}
+.tcard{border-radius:28px;padding:26px 20px;text-align:center;background:linear-gradient(160deg,#ff9a3c,#f0761d);color:#fff;box-shadow:0 12px 30px #f0761d55;display:grid;gap:14px}
+.tcard>b{font-size:2.3rem;font-weight:800;letter-spacing:-.03em}.tcard div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tcard div span{background:#ffffff2e;border-radius:12px;padding:6px 12px;font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
+.tcard p{color:#fff3e6;font-weight:600}.tcard.back{background:linear-gradient(160deg,#7a5cf0,#2f8ae0);box-shadow:0 12px 30px #2f8ae055}
+.tbtn{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}.tbtn .ghost{min-height:54px}
+#tabs div{position:relative}
+</style>
+<div id="gm" hidden><div id="gmh"><button id="gmx" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span id="gmt"></span><div id="gms"></div></div><section id="gmb" aria-live="polite"></section></div>
+<style>#tabs button{isolation:isolate}#tabs button[aria-current=page]::before{content:"";position:absolute;top:5px;left:50%;width:56px;height:30px;margin-left:-28px;border-radius:99px;background:var(--redt);z-index:-1;animation:pop .35s var(--spring)}</style>
 <script>
-/* Supabase (version GitHub / Vercel) : colle ici l'URL du projet et la clé "anon public"
-   (Supabase > Project Settings > API). Laisse vide pour le mode solo. */
+/* Supabase (version GitHub / Vercel) : colle ici l'URL du projet et la clé anon
+   (Supabase > Settings > API Keys > Legacy API Keys). Laisse vide pour le mode solo. */
 const SUPABASE_URL='https://orluvknxeicnhxiizcjo.supabase.co/rest/v1/';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ybHV2a254ZWljbmh4aWl6Y2pvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NzM0OTYsImV4cCI6MjExMzU0OTQ5Nn0.kmswkdTDfjQGeKROQ7ChKu7E28zsRDBVVxJ5ILhW300';
 {
@@ -347,11 +383,15 @@ const rubber=(o,dim,c=.55)=>o*dim*c/(dim+c*Math.abs(o));
 function tracker(){let h=[];return{add(x,y,t){h.push([x,y,t]);h=h.filter(p=>t-p[2]<90)},v(){if(h.length<2)return[0,0];const a=h[0],b=h.at(-1),dt=(b[2]-a[2])/1000||1;return[(b[0]-a[0])/dt,(b[1]-a[1])/dt]},reset(){h=[]}}}
 
 /* ================= MASCOT: Lale the tulip ================= */
-function lale(m='happy',sz=64,cls=''){const eyes=m==='sad'?'<path d="M40 47q3-2 6 0M54 47q3-2 6 0"/>':m==='wow'?'<circle cx="43" cy="46" r="3.2" fill="#2a0d0e" stroke="none"/><circle cx="57" cy="46" r="3.2" fill="#2a0d0e" stroke="none"/>':'<path d="M40 47q3-4 6 0M54 47q3-4 6 0"/>';
- const mouth=m==='sad'?'<path d="M45 58q5-4 10 0"/>':m==='wow'?'<ellipse cx="50" cy="58" rx="4" ry="5" fill="#2a0d0e" stroke="none"/>':'<path d="M43 55q7 8 14 0" fill="#7a1418"/>';
- return `<svg class="lale ${cls}" viewBox="0 0 100 120" width="${sz}" height="${sz*1.2}" aria-hidden="true"><path d="M50 72v40" stroke="#1f9d55" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M50 100c-14-2-24-12-26-26 14 1 24 10 26 26zM50 94c12-3 20-12 21-24-12 2-20 10-21 24z" fill="#2fb86a"/>
- <path d="M22 30c0 30 12 46 28 46s28-16 28-46c-8 8-15 10-20 6-3-12-6-20-8-24-2 4-5 12-8 24-5 4-12 2-20-6z" fill="#e3343a"/><path d="M42 36c3-12 6-20 8-24 2 4 5 12 8 24-4 3-12 3-16 0z" fill="#ff6a6f"/>
- <ellipse cx="34" cy="56" rx="5" ry="3" fill="#ff9aa0" opacity=".7"/><ellipse cx="66" cy="56" rx="5" ry="3" fill="#ff9aa0" opacity=".7"/><g stroke="#2a0d0e" stroke-width="2.6" stroke-linecap="round" fill="none">${eyes}${mouth}</g></svg>`}
+function lale(m='happy',sz=64,cls=''){const eyes=m==='sad'?'<path d="M33 52q5 3 10 0M57 52q5 3 10 0"/><path d="M66 57q1 4-1 6" stroke="#5bb6ff"/>':m==='wow'?'<circle cx="38" cy="51" r="6" fill="#2b1a0f" stroke="none"/><circle cx="62" cy="51" r="6" fill="#2b1a0f" stroke="none"/><circle cx="40" cy="49" r="2" fill="#fff" stroke="none"/><circle cx="64" cy="49" r="2" fill="#fff" stroke="none"/>':'<path d="M32 53q6-7 12 0M56 53q6-7 12 0"/>';
+ const mouth=m==='sad'?'<path d="M44 71q6-4 12 0"/>':m==='wow'?'<ellipse cx="50" cy="71" rx="4" ry="5" fill="#2b1a0f" stroke="none"/>':'<path d="M42 67q4 5 8 0q4 5 8 0"/>';
+ return `<svg class="lale ${cls}" viewBox="0 0 100 120" width="${sz}" height="${sz*1.2}" aria-hidden="true"><path d="M78 104c14-4 18-22 8-30" stroke="#e8892b" stroke-width="9" stroke-linecap="round" fill="none"/>
+ <ellipse cx="50" cy="96" rx="30" ry="22" fill="#f4a340"/><ellipse cx="50" cy="100" rx="17" ry="14" fill="#ffe2c2"/><ellipse cx="36" cy="116" rx="9" ry="5" fill="#f4a340"/><ellipse cx="64" cy="116" rx="9" ry="5" fill="#f4a340"/>
+ <path d="M18 40 22 8l24 18zM82 40 78 8 54 26z" fill="#f4a340"/><path d="M24 30l1-14 12 9zM76 30l-1-14-12 9z" fill="#ffb3a7"/>
+ <circle cx="50" cy="56" r="32" fill="#f4a340"/><path d="M44 27q6-3 12 0M41 35q9-4 18 0M50 24v12" stroke="#d9762a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+ <ellipse cx="50" cy="68" rx="14" ry="10" fill="#ffe2c2"/><path d="M46 62h8l-4 4z" fill="#ff8f8f"/><ellipse cx="28" cy="64" rx="5" ry="3" fill="#ff9e8a" opacity=".6"/><ellipse cx="72" cy="64" rx="5" ry="3" fill="#ff9e8a" opacity=".6"/>
+ <g stroke="#2b1a0f" stroke-width="3" stroke-linecap="round" fill="none">${eyes}${mouth}</g><g stroke="#c9905a" stroke-width="1.6" stroke-linecap="round"><path d="M20 64h12M20 70l12-2M80 64H68M80 70l-12-2"/></g></svg>`}
+
 const KC={intro:'#f5a300',listen:'#0ea89a',meaning:'#2f8ae0',recall:'#e3343a',dict:'#7a5cf0',conj:'#e5487a',conjb:'#e5487a',build:'#f08c1a',reply:'#c247c9',pair:'#5f6777',shadow:'#1f9d55'};
 
 /* ================= TEXT CHECK ================= */
@@ -538,6 +578,7 @@ Object.assign(I,{x:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 
  gear:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',search:'<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  swipe:'<svg class="ico" viewBox="0 0 24 24"><rect x="5" y="4" width="11" height="15" rx="2"/><path d="M19 8v10a2 2 0 0 1-2 2H9"/></svg>',match:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/><path d="M10 7.5h3a2 2 0 0 1 2 2V13"/></svg>',
  mic:'<svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',build:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><rect x="8.5" y="5" width="7" height="6" rx="1.5"/></svg>',play:'<svg class="ico" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>',lock:'<svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'});
+Object.assign(I,{xox:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',balloon:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6c0 4-3 7-6 7s-6-3-6-7a6 6 0 0 1 6-6zM12 16l-1 2h2zM12 18c0 2-2 2-2 4"/></svg>',timer:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',xR:'<svg viewBox="0 0 40 40" class="mk"><path d="M10 10l20 20M30 10 10 30" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',xI:'<svg viewBox="0 0 40 40" class="mk"><circle cx="20" cy="20" r="11" stroke="currentColor" stroke-width="6" fill="none"/></svg>',duo:'<svg class="ico" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2-5 5-5s5 2 5 5M11 19c0-3 2-5 5-5s5 2 5 5"/></svg>'});
 QUESTS.forEach(q=>q[3]=I[{trophy:'trophy',ear:'ear',bolt:'bolt'}[q[3]]]);
 
 /* ================= VIEWS ================= */
@@ -553,14 +594,14 @@ home(){const g=S.goal,x=todayXP(),C=2*Math.PI*46,pl=lessonPlan(),done=x>=g,Q=qda
  return `<section class="hero"><div><small>${greet()}, Rayan</small><h1>${done?'Objectif atteint !':S.st.lessons?'Leçon du jour':'Ta première leçon'}</h1><p>${pl.fresh.length?pl.fresh.length+' nouvelles phrases':'Révisions'}, ${pl.due.length} à revoir, verbes, écoute</p><button class="btn wh" data-go="daily">${done?'Encore une leçon':'Commencer'}</button></div>
  ${lale(done?'happy':'happy',70,'sway')}<div class="ring" aria-label="${x} XP sur ${g} aujourd\u0027hui"><svg viewBox="0 0 108 108"><circle class="b" cx="54" cy="54" r="46"/><circle class="f" cx="54" cy="54" r="46" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,x/g))}"/></svg><div><strong>${x}</strong><span>/ ${g} XP</span></div></div></section>
  ${(()=>{const n=SH.notes.filter(fromHer).sort((a,b)=>b.t-a.t)[0];return n?`<div class="love"><small>Işınsu\u0027dan not, ${fmtD(n.t)}</small><p lang="tr">${esc(n.text)}</p></div>`:''})()}<div class="week" aria-label="7 derniers jours">${w.map(d=>`<div><i class="${d.on?'on':''} ${d.t?'t':''}">${d.on?I.fire:''}</i>${d.l}</div>`).join('')}</div>
- <h2 class="sec">Quêtes du jour</h2><div class="card quests">${QUESTS.map(([k,n,goal,ic])=>{const v=Math.min(goal,Q[k]||0),cl=Q.cl.includes(k);return `<div class="qu"><span class="qi">${ic}</span><div><b>${n}</b><div class="bar"><i style="width:${pct(v,goal)}%;${cl?'background:var(--ok)':''}"></i></div></div>${cl?`<span class="gb" style="color:var(--ok)">${I.chk}</span>`:v>=goal?`<button class="claim" data-claim="${k}">+20</button>`:`<span class="gb">${v}/${goal}</span>`}</div>`}).join('')}</div>
+ ${(()=>{const g=gst();return g&&g.st!=='over'?`<button class="card gnow" data-gopen="1" style="margin-top:14px"><span class="gdot"></span><div><b>${GNAME[g.kind][0]} avec Işınsu</b><span>${turnLine(g)}</span></div><em>Ouvrir</em></button>`:''})()}<h2 class="sec">Quêtes du jour</h2><div class="card quests">${QUESTS.map(([k,n,goal,ic])=>{const v=Math.min(goal,Q[k]||0),cl=Q.cl.includes(k);return `<div class="qu"><span class="qi">${ic}</span><div><b>${n}</b><div class="bar"><i style="width:${pct(v,goal)}%;${cl?'background:var(--ok)':''}"></i></div></div>${cl?`<span class="gb" style="color:var(--ok)">${I.chk}</span>`:v>=goal?`<button class="claim" data-claim="${k}">+20</button>`:`<span class="gb">${v}/${goal}</span>`}</div>`}).join('')}</div>
  <h2 class="sec">Phrase du jour</h2><button class="card pod" data-sayt="${esc(pod.tr[0])}" style="width:100%;text-align:start"><span class="spk">${I.spk}</span><div><small>${DECKS.find(d=>d[0]===pod.d)[1].toUpperCase()}</small><b lang="tr">${esc(pod.tr[0])}</b><span style="color:var(--soft)">${esc(pod.fr)}</span></div></button>
  <h2 class="sec">Ton parcours</h2><div class="path">${ds.map(([d,n],k)=>{const l=deckItems(d),m=mastered(l),sn=l.filter(i=>S.p[i.id]).length,r=40,Cc=2*Math.PI*r;
   return `<div class="unit" style="--x:${xs[k%8]}px"><button class="node ${k===cur?'cur':''}" data-unit="${d}" style="--c:${COL[d]}" aria-label="${n}"><svg class="r" viewBox="0 0 102 102"><circle class="rb" cx="51" cy="51" r="${r+5}"/><circle class="rf" cx="51" cy="51" r="${r+5}" stroke-dasharray="${2*Math.PI*(r+5)}" stroke-dashoffset="${2*Math.PI*(r+5)*(1-sn/l.length)}"/></svg><strong>${k+1}</strong>${m===l.length&&l.length?`<span class="crown">${I.star}</span>`:''}</button><b>${n}</b><span>${m}/${l.length} maîtrisées</span></div>`}).join('')}</div>
  <h2 class="sec">Badges, niveau ${level()}</h2><div class="badges">${BADGES.map(([k,n])=>`<div class="bd ${S.bdg[k]?'on':''}"><i>${S.bdg[k]?I.star:I.lock}</i><span>${n}</span></div>`).join('')}</div>`},
 play(){const G=[['daily','Leçon du jour','Le mélange idéal pour aujourd\u0027hui','#e3343a',I.star,1],['swipe','Révision éclair','Glisse les cartes : je savais ou à revoir','#2f8ae0',I.swipe],['match','Paires','Relie 5 phrases à leur sens, chrono','#7a5cf0',I.match],['listen','Écoute','Ta priorité : comprendre à l\u0027oral','#0ea89a',I.ear],['build','Construire','Remets les mots dans l\u0027ordre','#f08c1a',I.build],['verbs','Verbes','12 conjugaisons d\u0027affilée','#e5487a',I.verb],['reply','Conversation','Ses vraies réponses','#c247c9',I.chat],['shadow','Répète','Écoute et imite à voix haute','#1f9d55',I.mic],['pairs','Le son ı','kır ou kir ? dış ou diş ?','#5f6777',I.i]];
  const cs=S.st.cj,ls=S.st.ls,pr=S.st.pr,all=items();
- return `<h2 class="sec" style="margin-top:10px">Jouer</h2><div class="games">${G.map(([k,n,d,c,ic,w])=>`<button class="game ${w?'wide':''}" data-go="${k}" style="--c:${c}"><i>${ic}</i><b>${n}</b><span>${d}</span></button>`).join('')}</div>
+ return `<h2 class="sec" style="margin-top:10px">À deux avec Işınsu</h2>${lobbyHtml()}<h2 class="sec">Seul</h2><div class="games">${G.map(([k,n,d,c,ic,w])=>`<button class="game ${w?'wide':''}" data-go="${k}" style="--c:${c}"><i>${ic}</i><b>${n}</b><span>${d}</span></button>`).join('')}</div>
  <h2 class="sec">Tes 12 dernières semaines</h2><div class="card heat">${(()=>{const days=[];const d=new Date();d.setDate(d.getDate()-83-((d.getDay()+6)%7)+6);for(let k=0;k<84;k++){const x=new Date(d);x.setDate(d.getDate()+k);days.push(x)}const mx=Math.max(S.goal,...Object.values(S.days));return `<div class="hg">${days.map(x=>{const n=S.days[dkey(x)]||0,lv=n?Math.min(4,1+Math.floor(n/mx*4)):0;return `<i class="h${lv}" title="${dkey(x)} : ${n} XP"></i>`}).join('')}</div><div class="hl"><span>${Object.keys(S.days).length} jours de pratique</span><span>moins <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> plus</span></div>`})()}</div>
  <h2 class="sec">Tes stats</h2><div class="card quests">${[['Phrases maîtrisées',mastered(all),all.length,mastered(all)+'/'+all.length],['Écoute',...ls,ls[1]?pct(...ls)+' %':'-'],['Conjugaison',...cs,cs[1]?pct(...cs)+' %':'-'],['Le son ı',...pr,pr[1]?pct(...pr)+' %':'-']].map(([n,a,b,t])=>`<div class="qu" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${n}</b><div class="bar"><i style="width:${pct(a,b)}%"></i></div></div><span class="gb">${t}</span></div>`).join('')}</div>`},
 cards(){const all=items(),q=norm(qry);
@@ -627,6 +668,7 @@ rayan(){const st=SH.stats,notes=SH.notes.filter(mine).sort((a,b)=>b.t-a.t);
  return `${SH.preview?`<div class="banner">Aperçu de l\u0027espace d\u0027Işınsu. Ce que tu ajoutes ici sera signé par toi.<button data-prev="0">Quitter</button></div>`:''}
  <section class="hero ph" style="grid-template-columns:minmax(0,1fr);background:radial-gradient(120% 90% at 100% 0%,#ff9a6a 0%,transparent 55%),linear-gradient(150deg,#ff4f87,#e3343a)"><div style="position:relative;z-index:1"><small>${greet()}, Işınsu</small><h1>Rayan Türkçe öğreniyor</h1><p>${st?`Bugün ${st.day===dkey()?st.today:0} / ${st.goal} XP.`:'Henüz ilerleme yok.'} Ona yardım etmek için aşağıdan bir şey ekle.</p>
  ${st?`<div class="stat4"><div><b>${st.streak}</b><span>gün seri</span></div><div><b>${st.level}</b><span>seviye</span></div><div><b>${st.mastered}</b><span>öğrenilen</span></div><div><b>${st.xp}</b><span>XP</span></div></div>`:''}</div>${lale('happy',86,'sway')}</section>
+ ${(()=>{const g=gst();return g&&g.st!=='over'?`<button class="card gnow" data-gopen="1" style="margin-top:14px"><span class="gdot"></span><div><b>${GNAME[g.kind][1]}, Rayan ile</b><span>${turnLine(g)}</span></div><em>Aç</em></button>`:''})()}
  ${st?.weak?.length?`<h2 class="sec">Zorlandığı cümleler</h2><p class="lead">Bunları ona WhatsApp\u0027tan sesli gönderebilirsin: önce yavaş, sonra normal hızda.</p><div class="chips">${st.weak.map(w=>`<span lang="tr">${esc(w)}</span>`).join('')}</div>`:''}
  ${st?.recent?.length?`<h2 class="sec">Son öğrendikleri</h2><div class="chips">${st.recent.map(w=>`<span lang="tr">${esc(w)}</span>`).join('')}</div>`:''}
  <h2 class="sec">Ona bir not bırak</h2><div class="card form"><textarea id="note" placeholder="Rayan\u0027ın ana sayfasında görünecek. Türkçe yaz!"></textarea><button class="btn" id="notesend" style="background:#ff4f87;box-shadow:0 4px 0 #c42d63">Notu gönder</button>
@@ -646,7 +688,119 @@ muzik(){const songs=[...SH.songs].sort((a,b)=>b.t-a.t);
  return `<h2 class="sec" style="margin-top:10px">Ortak çalma listesi</h2><p class="lead">Rayan\u0027ın dinlemesini istediğin şarkılar. Neden sevdiğini de yaz, motivasyon olur.</p>
  <div class="card form"><input type="text" id="sgt" placeholder="Şarkı adı" lang="tr" autocomplete="off"><input type="text" id="sga" placeholder="Sanatçı" autocomplete="off"><input type="text" id="sgl" placeholder="YouTube veya Spotify linki (https://...)" autocomplete="off"><input type="text" id="sgn" placeholder="Neden bu şarkı?" autocomplete="off"><button class="btn" id="sgadd">Listeye ekle</button></div>
  <div class="card" style="padding:4px 18px;margin-top:12px">${songs.length?songs.map((s,k)=>songRow(s,k,1)).join(''):`<div class="empty">${lale('wow',54)}<p>Liste boş. İlk şarkıyı sen ekle.</p></div>`}</div>`}};
-const PTABS=[['rayan','Rayan',I.home],['ekle','Ekle',I.cards],['sorular','Sorular',I.chat],['muzik','Müzik',I.play]];
+const PTABS=[['rayan','Rayan',I.home],['oyun','Oyunlar',I.duo],['ekle','Ekle',I.cards],['sorular','Sorular',I.chat],['muzik','Müzik',I.play]];
+P.oyun=()=>`<h2 class="sec" style="margin-top:10px">Rayan ile oyna</h2>${lobbyHtml()}`;
+
+
+/* ================= JEUX A DEUX =================
+   Une partie en cours par espace. Deux telephones : etat partage en direct.
+   Sans base : on joue a deux sur le meme telephone. */
+const GM={open:false,local:null,tick:0};
+const myRole=()=>partner()?'I':'R';
+const NM={R:'Rayan',I:'Işınsu'};
+const gt=(fr,tr)=>partner()?tr:fr;
+const gst=()=>SH.ok?SH.game:GM.local;
+const other=r=>r==='R'?'I':'R';
+const can=r=>!SH.ok||myRole()===r;
+async function gSet(st){st={...st,by:myRole(),t:Date.now()};if(SH.ok){SH.game=st;gDraw();try{await BK.gameSet(st)}catch{toast(gt('La partie n\u0027a pas pu être créée.','Oyun başlatılamadı.'))}}else{GM.local=st;gDraw()}}
+async function gPatch(p){p={...p,by:myRole(),t:Date.now()};if(SH.ok){SH.game={...SH.game,...p};gDraw();try{await BK.gamePatch(p)}catch{toast(gt('Coup non envoyé, vérifie ta connexion.','Hamle gönderilemedi.'))}}else{GM.local={...GM.local,...p};gDraw()}}
+function gameChanged(prev){const g=SH.game;if(GM.open)return gDraw();if(g&&g.by&&g.by!==myRole()&&(!prev||prev.t!==g.t)){if(!prev||prev.kind!==g.kind||g.st!==prev.st&&(g.st==='play'||g.st==='set')){toast(gt(NM[g.by]+' t\u0027attend pour une partie de '+GNAME[g.kind][0],NM[g.by]+' seni '+GNAME[g.kind][1]+' oynamaya çağırıyor'),'play');tone('win')}if(!L)render()}}
+const GNAME={xox:['Dil XOX','Dil XOX'],hang:['Pendu','Adam Asmaca'],tabu:['Taboo','Anlat Bakalım']};
+const ALPHA='abcçdefgğhıijklmnoöpqrsştuüvwxyz'.split('');
+const deacc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+/* ---------- lobby ---------- */
+function lobbyHtml(){const g=gst(),live=g&&g.st!=='over';
+ const G=[['xox','#2f8ae0',I.xox,gt('Morpion des langues : pour poser ta marque, traduis la phrase. Elle traduit du français, toi du turc.','Dil morpionu: işaret koymak için cümleyi çevir. Sen Fransızcadan, Rayan Türkçeden.')],
+  ['hang','#7a5cf0',I.balloon,gt('Elle cache un mot turc, tu crèves des ballons à chaque erreur. Puis vous échangez.','Bir kelime sakla, Rayan harf tahmin etsin. Her hata bir balon patlatır.')],
+  ['tabu','#f08c1a',I.timer,gt('60 secondes : elle fait deviner des mots en turc sans dire les mots interdits. Ou toi, pour t\u0027entraîner à parler.','60 saniye: yasak kelimeleri söylemeden anlat. Rayan da anlatabilir, konuşma pratiği olur.')]];
+ return `${live?`<button class="card gnow" data-gopen="1"><span class="gdot"></span><div><b>${gt('Partie en cours : ','Devam eden oyun: ')}${GNAME[g.kind][partner()?1:0]}</b><span>${turnLine(g)}</span></div><em>${gt('Ouvrir','Aç')}</em></button>`:''}
+ <div class="duo">${G.map(([k,c,ic,d])=>`<button class="game duo-g" data-gnew="${k}" style="--c:${c}"><i>${ic}</i><b>${GNAME[k][partner()?1:0]}</b><span>${d}</span></button>`).join('')}</div>
+ <p class="lead" style="margin-top:10px">${SH.ok?gt('Ça marche en direct sur vos deux téléphones. Ouvrez l\u0027app chacun de votre côté.','İki telefonda canlı çalışır. İkiniz de uygulamayı açın.'):gt('Sans compte partagé, vous jouez à deux sur ce téléphone.','Ortak hesap yoksa bu telefonda birlikte oynarsınız.')}</p>`}
+function turnLine(g){if(!g)return'';if(g.kind==='xox')return g.win?gt('Terminée','Bitti'):(can(g.turn)?gt('À toi de jouer','Sıra sende'):gt('Au tour de ','Sıra ')+NM[g.turn]+gt('','\u0027da'));
+ if(g.kind==='hang')return g.st==='set'?(can(g.setter)?gt('Choisis le mot','Kelimeyi seç'):NM[g.setter]+gt(' choisit le mot',' kelimeyi seçiyor')):g.st==='play'?(can(other(g.setter))?gt('À toi de deviner','Tahmin et'):NM[other(g.setter)]+gt(' devine',' tahmin ediyor')):gt('Terminée','Bitti');
+ if(g.kind==='tabu')return g.st==='play'?gt('Manche en cours','Tur devam ediyor'):g.st==='ready'?gt('Prêt à commencer','Başlamaya hazır'):gt('Terminée','Bitti');return''}
+function gNew(kind){const g=gst();if(g&&g.st!=='over'&&g.kind!==kind&&!GM.confirm){GM.confirm=kind;return openSheet(`<h2>${gt('Arrêter la partie en cours ?','Devam eden oyun bitsin mi?')}</h2><p style="margin:8px 0 16px">${gt('Une seule partie à la fois. La partie de '+GNAME[g.kind][0]+' sera perdue.','Aynı anda tek oyun. '+GNAME[g.kind][1]+' oyunu silinecek.')}</p><div class="sbtns"><button class="btn" data-gnew="${kind}">${gt('Nouvelle partie','Yeni oyun')}</button><button class="ghost" data-gopen="1">${gt('Reprendre la partie','Oyuna dön')}</button></div>`)}
+ GM.confirm=0;closeSheet();const sc=g?.kind===kind&&g.sc?g.sc:{R:0,I:0};
+ if(kind==='xox'){const first=g?.kind==='xox'&&g.first?other(g.first):'R';gSet({kind,st:'play',b:Array(9).fill(''),turn:first,first,q:null,last:null,win:null,sc})}
+ if(kind==='hang'){const setter=g?.kind==='hang'&&g.setter?other(g.setter):'I';gSet({kind,st:'set',setter,word:'',hint:'',gs:[],win:null,sc})}
+ if(kind==='tabu'){const teller=g?.kind==='tabu'&&g.teller?g.teller:'I';gSet({kind,st:'ready',teller,deck:tabuDeck(teller),i:0,ends:0,rs:0,log:[],g:null,best:g?.kind==='tabu'?g.best||0:0,sc})}
+ gOpen()}
+function gOpen(){closeSheet();GM.open=true;$('#gm').hidden=false;document.body.style.overflow='hidden';gDraw();clearInterval(GM.tick);GM.tick=setInterval(()=>{const g=gst();if(g?.kind==='tabu'&&g.st==='play')tabuTick()},250)}
+function gClose(){GM.open=false;clearInterval(GM.tick);$('#gm').hidden=true;document.body.style.overflow='';render()}
+
+/* ---------- draw ---------- */
+function gDraw(){if(!GM.open)return;const g=gst(),b=$('#gmb');if(!g){b.innerHTML=`<div class="empty">${lale('wow',80)}<p>${gt('Pas de partie. Choisis un jeu.','Oyun yok. Bir oyun seç.')}</p></div>`;return}
+ $('#gmt').textContent=GNAME[g.kind][partner()?1:0];$('#gms').innerHTML=`<span class="sp r">Rayan <b>${g.sc?.R||0}</b></span><span class="sp i"><b>${g.sc?.I||0}</b> Işınsu</span>`;
+ const keep=$('#tg')?.value,ki=GM.di;GM.di=g.i;b.innerHTML=g.kind==='xox'?xoxHtml(g):g.kind==='hang'?hangHtml(g):tabuHtml(g);if(keep&&$('#tg')&&ki===g.i)$('#tg').value=keep;
+ if(g.kind==='hang'&&g.st==='set'&&can(g.setter))$('#hw')?.focus({preventScroll:true});if($('#tg'))$('#tg').focus({preventScroll:true});tabuTick()}
+
+/* ---------- Dil XOX ---------- */
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const winOf=b=>{for(const l of LINES)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])return{w:b[l[0]],l};return b.every(Boolean)?{w:'draw',l:[]}:null};
+function xoxQ(who,cell){const pool=items().filter(i=>!i.ns&&i.fr.length<60),it=pick(pool);
+ if(who==='R')return{who,cell,kind:'tr',text:it.tr[0],opts:chFor(it),right:it.fr};
+ const others=shuf(pool.filter(x=>x.id!==it.id)).slice(0,3).map(x=>x.tr[0]);return{who,cell,kind:'fr',text:it.fr,opts:shuf([it.tr[0],...others]),right:it.tr[0]}}
+function xoxHtml(g){const w=g.win?winOf(g.b):null,me=can(g.turn);
+ let h=`<p class="gst">${g.win?(g.win==='draw'?gt('Match nul !','Berabere!'):gt(NM[g.win]+' gagne !',NM[g.win]+' kazandı!')):me?gt((SH.ok?'À toi':NM[g.turn]+', à toi')+' : choisis une case','Sıra '+(SH.ok?'sende':NM[g.turn]+'\u0027da')+': bir kare seç'):gt('Au tour de '+NM[g.turn],'Sıra '+NM[g.turn]+'\u0027da')}</p>
+ <div class="xb">${g.b.map((c,k)=>`<button class="xc ${c?'x'+c:''} ${w?.l.includes(k)?'wl':''} ${g.q?.cell===k?'qc':''}" data-xc="${k}" ${c||g.win||g.q||!me?'disabled':''} aria-label="Case ${k+1}">${c?(c==='R'?I.xR:I.xI):''}</button>`).join('')}</div>`;
+ if(g.last&&!g.q)h+=`<p class="glast">${NM[g.last.who]} : ${g.last.ok?gt('bonne réponse, case prise.','doğru, kareyi aldı.'):gt('raté, la case reste libre.','yanlış, kare boş kaldı.')} <b lang="tr">${esc(g.last.tr||'')}</b>${g.last.fr?' = '+esc(g.last.fr):''}</p>`;
+ if(g.q){const q=g.q,mine=can(q.who);h+=`<div class="card gq rise"><span class="k" style="--kc:${q.who==='R'?'#2f8ae0':'#ff4f87'}">${mine?(q.kind==='tr'?gt('Traduis en français','Fransızcaya çevir'):gt('Traduis en turc','Türkçeye çevir')):NM[q.who]+gt(' réfléchit...',' düşünüyor...')}</span>
+  <div class="qt" ${q.kind==='tr'?'lang="tr"':''}>${esc(q.text)}${q.kind==='tr'?` <button class="spk sm" data-sayt="${esc(q.text)}" aria-label="Écouter">${I.spk}</button>`:''}</div>
+  <div class="ch">${q.opts.map((o,k)=>`<button data-xa="${esc(o)}" ${mine?'':'disabled'} ${q.kind==='fr'?'lang="tr"':''}><kbd>${k+1}</kbd>${esc(o)}</button>`).join('')}</div></div>`}
+ if(g.win)h+=`<div class="gend">${lale(g.win==='draw'?'wow':'happy',70,'dance')}<button class="btn" data-gnew="xox">${gt('Revanche','Rövanş')}</button></div>`;return h}
+function xoxCell(k){const g=gst();if(!can(g.turn)||g.b[k]||g.q)return;tone('tap');const q=xoxQ(g.turn,k);gPatch({q});if(q.kind==='tr')say(q.text)}
+function xoxAns(v,btn){const g=gst(),q=g.q;if(!q||!can(q.who))return;const ok=v===q.right;tone(ok);if(!ok&&btn)btn.classList.add('wrongc');
+ const b=[...g.b];if(ok)b[q.cell]=q.who;const w=winOf(b),sc={...g.sc};if(w&&w.w!=='draw')sc[w.w]=(sc[w.w]||0)+1;
+ const last={who:q.who,ok,tr:q.kind==='tr'?q.text:q.right,fr:q.kind==='tr'?q.right:q.text};
+ setTimeout(()=>{gPatch({b,q:null,turn:other(q.who),last,win:w?w.w:null,st:w?'over':'play',sc});if(w&&w.w!=='draw'){confetti(120);tone('win')}if(q.kind==='fr'||!ok)say(last.tr)},ok?250:700);if(ok&&btn)btn.classList.add('good')}
+
+/* ---------- Adam Asmaca ---------- */
+const hangNorm=(w,setter)=>{w=trl(w.trim());return setter==='R'?deacc(w):w};
+function hangHtml(g){const guesser=other(g.setter),word=g.word||'',letters=[...word],gs=g.gs||[],bad=gs.filter(l=>!word.includes(l)),left=7-bad.length;
+ if(g.st==='set'){if(!can(g.setter))return `<div class="empty">${lale('happy',80,'sway')}<p>${NM[g.setter]+gt(' choisit un mot secret...',' gizli bir kelime seçiyor...')}</p></div>`;
+  return `<p class="gst">${SH.ok?'':NM[g.setter]+', '}${g.setter==='I'?gt('choisis un mot turc','Rayan için Türkçe bir kelime seç'):gt('choisis un mot français pour Işınsu','choisis un mot français pour Işınsu')}${SH.ok?'':gt(' (l\u0027autre ne regarde pas !)',' (diğeri bakmasın!)')}</p>
+  <div class="card form"><input type="text" id="hw" ${g.setter==='I'?'lang="tr"':''} placeholder="${g.setter==='I'?'Örneğin: dondurma':'Par exemple : fromage'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" ${SH.ok?'':'style="-webkit-text-security:disc"'}>
+  <input type="text" id="hh" placeholder="${g.setter==='I'?'İpucu (Fransızca): une glace':'Indice (en turc) : peynir değil...'}" autocomplete="off" maxlength="60"><button class="btn" id="hgo">${gt('Cacher le mot','Kelimeyi sakla')}</button>
+  ${g.setter==='I'?`<p style="font-size:.9rem">${gt('','Fikir: ')}${shuf(['kedi','çiçek','gökkuşağı','kahvaltı','şemsiye','dondurma','kelebek','deniz','yıldız','bisiklet']).slice(0,4).map(w=>`<button class="x" data-hs="${w}">${w}</button>`).join(' ')}</p>`:''}</div>`}
+ const done=g.st==='over',show=done||can(g.setter);
+ let h=`<p class="gst">${done?(g.win===guesser?gt(NM[guesser]+' a trouvé !',NM[guesser]+' buldu!'):gt('Plus de ballons ! Le mot était :','Balonlar bitti! Kelime:')):can(guesser)?gt('Devine le mot','Kelimeyi tahmin et'):NM[guesser]+gt(' devine ton mot',' kelimeni tahmin ediyor')}</p>
+ <div class="balloons">${Array.from({length:7},(_,k)=>`<span class="bl ${k<left?'':'pop'}" style="--h:${[350,200,45,280,160,20,120][k]}"><i></i></span>`).join('')}${lale(left>2?'happy':left?'wow':'sad',62,left>2?'sway':'')}</div>
+ ${g.hint?`<p class="ghint">${gt('Indice','İpucu')} : <b>${esc(g.hint)}</b></p>`:''}
+ <div class="slots2" ${g.setter==='I'?'lang="tr"':''}>${letters.map(c=>ALPHA.includes(c)?`<span class="${gs.includes(c)?'on':show?'ghost2':''}">${gs.includes(c)||show?esc(c):''}</span>`:`<span class="sp2">${esc(c)}</span>`).join('')}</div>`;
+ if(!done)h+=`<div class="kb">${ALPHA.map(l=>`<button data-hl="${l}" class="${gs.includes(l)?(word.includes(l)?'ok':'no'):''}" ${gs.includes(l)||!can(guesser)?'disabled':''}>${l}</button>`).join('')}</div>`;
+ else h+=`<div class="gend"><button class="spk" data-sayt="${esc(word)}" aria-label="Écouter">${I.spk}</button><button class="btn" data-gnew="hang">${gt('Nouvelle manche, rôles inversés','Yeni tur, roller değişsin')}</button></div>`;return h}
+function hangSet(){const g=gst(),w=hangNorm($('#hw').value,g.setter);if(w.replace(/[^a-zçğıöşü]/g,'').length<2)return toast(gt('Écris un mot d\u0027au moins 2 lettres.','En az 2 harfli bir kelime yaz.'));gPatch({st:'play',word:w,hint:$('#hh').value.trim(),gs:[]});tone('ok')}
+function hangLetter(l){const g=gst(),guesser=other(g.setter);if(!can(guesser)||g.st!=='play'||(g.gs||[]).includes(l))return;const gs=[...(g.gs||[]),l],word=g.word,ok=word.includes(l);tone(ok);
+ const bad=gs.filter(x=>!word.includes(x)).length,won=[...word].every(c=>!ALPHA.includes(c)||gs.includes(c)),lost=bad>=7,sc={...g.sc};
+ if(won)sc[guesser]=(sc[guesser]||0)+1;if(lost)sc[g.setter]=(sc[g.setter]||0)+1;
+ gPatch({gs,...(won||lost?{st:'over',win:won?guesser:g.setter,sc}:{})});if(won){confetti(120);tone('win');if(g.setter==='I')say(word)}}
+
+/* ---------- Anlat Bakalım (Taboo) ---------- */
+const TABU=[['Çay','thé','içmek','bardak','sıcak'],['Kahvaltı','petit-déjeuner','sabah','yemek','peynir'],['Deniz','la mer','su','mavi','yüzmek'],['Kedi','chat','hayvan','miyav','köpek'],['İstanbul','Istanbul','şehir','köprü','Boğaz'],['Telefon','téléphone','aramak','mesaj','ekran'],['Uyku','le sommeil','yatak','gece','yorgun'],['Yağmur','la pluie','su','bulut','şemsiye'],['Doğum günü','anniversaire','pasta','hediye','yaş'],['Futbol','football','top','gol','maç'],['Okul','école','öğretmen','ders','öğrenci'],['Araba','voiture','sürmek','yol','tekerlek'],['Kahve','café','içmek','Türk','fincan'],['Simit','simit (pain au sésame)','susam','ekmek','yuvarlak'],['Baklava','baklava','tatlı','fıstık','şerbet'],['Uçak','avion','uçmak','havalimanı','pilot'],['Düğün','mariage','gelin','damat','evlenmek'],['Kış','hiver','soğuk','kar','mevsim'],['Plaj','plage','deniz','kum','güneş'],['Ayna','miroir','bakmak','yüz','cam'],['Ev','maison','oda','yaşamak','kapı'],['Müzik','musique','şarkı','dinlemek','ses'],['Pazar','dimanche / marché','gün','hafta','alışveriş'],['Dondurma','glace','soğuk','tatlı','yaz'],['Bilgisayar','ordinateur','ekran','klavye','internet'],['Saat','montre / heure','zaman','kol','dakika'],['Kitap','livre','okumak','sayfa','yazar'],['Güneş','soleil','sarı','sıcak','gökyüzü'],['Hediye','cadeau','vermek','paket','doğum günü'],['Mutfak','cuisine','yemek','ocak','evde']];
+function tabuDeck(teller){if(teller==='I')return shuf(TABU).map(c=>({w:c[0],fr:c[1],no:c.slice(2)}));
+ const pool=items().filter(i=>!i.ns&&i.tr[0].split(' ').length<=3),l=pool.filter(i=>S.p[i.id]);return shuf(l.length>=8?l:pool).slice(0,30).map(i=>({w:i.tr[0],fr:i.fr,no:[]}))}
+const tLeft=g=>Math.max(0,Math.ceil(((g.ends||0)-Date.now())/1000));
+function tabuHtml(g){const tell=can(g.teller),guesser=other(g.teller),c=g.deck[g.i];
+ if(g.st==='ready')return `<div class="empty">${lale('happy',86,'sway')}<p class="gst">${NM[g.teller]+gt(' fait deviner',' anlatıyor')}, ${NM[guesser]+gt(' devine',' tahmin ediyor')}.</p><p>${g.teller==='I'?gt('Elle décrit le mot en turc sans dire les 3 mots interdits.','Kelimeyi Türkçe anlat, 3 yasak kelimeyi söyleme.'):gt('Tu décris le mot en turc avec tes mots à toi. Elle devine.','Rayan kelimeyi Türkçe anlatır, sen tahmin edersin.')} ${SH.ok?gt('Appelez-vous ou soyez ensemble.','Telefonda ya da yan yana oynayın.'):''}</p>
+  <div class="sbtns" style="width:100%">${tell?`<button class="btn" id="tgo">${gt('Lancer les 60 secondes','60 saniyeyi başlat')}</button>`:`<p>${gt('En attente de ','Bekleniyor: ')+NM[g.teller]}</p>`}<button class="ghost" data-tswap="1">${gt('Inverser les rôles','Rolleri değiştir')}</button></div></div>`;
+ if(g.st==='over')return `<div class="gend" style="margin-top:0">${lale(g.rs>=5?'happy':'wow',80,'dance')}<div class="big">${g.rs} ${gt('mot'+(g.rs>1?'s':''),'kelime')}</div><p>${gt('Record : ','Rekor: ')+(g.best||0)}</p></div>
+  <div class="card" style="padding:4px 16px;margin-top:12px">${g.log.map(x=>`<div class="it"><button class="spk sm" data-sayt="${esc(x.w)}" aria-label="Écouter">${I.spk}</button><div><b lang="tr">${esc(x.w)}</b><span>${esc(x.fr)}</span></div><span class="tag ${x.ok?'d':'p'}">${x.ok?gt('trouvé','bildi'):gt('passé','pas')}</span></div>`).join('')}</div>
+  <div class="sbtns"><button class="btn" data-gnew="tabu">${gt('Rejouer','Tekrar')}</button><button class="ghost" data-tswap="1">${gt('Inverser les rôles','Rolleri değiştir')}</button></div>`;
+ const t=tLeft(g);let h=`<div class="tring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tb"/><circle cx="60" cy="60" r="52" class="tf" id="tf" stroke-dasharray="${2*Math.PI*52}"/></svg><div><b id="tsec">${t}</b><span>${g.rs} ${gt('trouvé'+(g.rs>1?'s':''),'bildi')}</span></div></div>`;
+ if(tell)h+=`<div class="tcard rise" lang="tr"><b>${esc(c.w)}</b>${c.no.length?`<div>${c.no.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:`<p>${esc(c.fr)}</p>`}</div>
+  ${g.g&&g.g.i===g.i?`<p class="glast">${NM[guesser]} : <b>${esc(g.g.text)}</b></p>`:''}
+  <div class="tbtn"><button class="ghost" data-tb="pass">${gt('Passer','Pas')}</button><button class="ghost" data-tb="no" style="color:var(--bad)">${gt('Mot interdit','Yasak!')}</button><button class="btn tq" data-tb="ok">${gt('Trouvé !','Bildi!')}</button></div>`;
+ else h+=`<div class="tcard back"><b>?</b><p>${NM[g.teller]+gt(' te décrit un mot. Écoute et écris ta réponse.',' bir kelime anlatıyor. Dinle ve yaz.')}</p></div><form id="tf2" class="af"><input type="text" id="tg" lang="tr" placeholder="${gt('Ta réponse en turc','Cevabın')}" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">${gt('Proposer','Gönder')}</button></form>`;
+ return h}
+function tabuTick(){const g=gst();if(!g||g.kind!=='tabu'||g.st!=='play')return;const t=Math.max(0,(g.ends-Date.now())/1000),f=$('#tf'),s=$('#tsec');
+ if(f){const C=2*Math.PI*52;f.style.strokeDashoffset=C*(1-t/60);f.style.stroke=t<10?'var(--bad)':'var(--tq)'}if(s)s.textContent=Math.ceil(t);
+ if(t<=0&&can(g.teller)&&!GM.ending){GM.ending=1;tone('win');gPatch({st:'over',best:Math.max(g.best||0,g.rs),sc:{...g.sc,[g.teller]:(g.sc?.[g.teller]||0)+g.rs}}).then(()=>GM.ending=0);if(g.rs>=3)confetti(100)}
+ if(can(g.teller)&&g.g&&g.g.i===g.i&&g.g.t!==GM.lastG){GM.lastG=g.g.t;const c=g.deck[g.i];if(strip(norm(g.g.text))===strip(norm(c.w)))tabuMark('ok')}}
+function tabuMark(k){const g=gst();if(!can(g.teller)||g.st!=='play')return;const c=g.deck[g.i],ok=k==='ok';tone(ok?true:k==='no'?false:'tap');
+ const log=[...g.log,{w:c.w,fr:c.fr,ok}],rs=Math.max(0,g.rs+(ok?1:k==='no'?-1:0)),i=(g.i+1)%g.deck.length;gPatch({i,rs,log});if(ok)fly('+1',$('[data-tb="ok"]'))}
+function tabuStart(){const g=gst();if(!can(g.teller))return;GM.ending=0;gPatch({st:'play',ends:Date.now()+60000,rs:0,log:[],i:0,deck:tabuDeck(g.teller),g:null});tone('ok')}
+function tabuSwap(){const g=gst(),teller=other(g.teller);gPatch({teller,st:'ready',deck:tabuDeck(teller),i:0,rs:0,log:[],g:null})}
 
 const settingsHtml=()=>`<h2>Réglages</h2><div style="margin-top:8px"><div class="row"><span>Objectif quotidien</span><div class="seg" style="margin:0">${[30,60,100].map(n=>`<button data-goal="${n}" aria-pressed="${S.goal===n}">${n}</button>`).join('')}</div></div>
  <div style="padding:13px 0;border-top:1px solid var(--line)"><span style="font-weight:600">Voix</span><small style="display:block;color:var(--soft)">${TTS?'Les voix Claude sont les plus naturelles. Les voix du téléphone marchent hors ligne.':'Voix du téléphone, de la plus naturelle à la plus robotique.'}</small><div class="vlist">
@@ -696,6 +850,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
  else if(d.bv){S.vs='browser';S.bv=d.bv;pickVoice();save();$('#sb').innerHTML=settingsHtml();say('Merhaba! Bugün birlikte Türkçe çalışalım mı?')}
  else if(b.id==='vtest'){say('Merhaba! Bugün birlikte Türkçe çalışalım mı?',0,b)}
  else if(b.id==='logout')logout();
+ else if(d.gnew)gNew(d.gnew);
+ else if(d.gopen)gOpen();
+ else if(b.id==='gmx')gClose();
+ else if(d.xc!=null)xoxCell(+d.xc);
+ else if(d.xa!=null)xoxAns(d.xa,b);
+ else if(d.hl)hangLetter(d.hl);
+ else if(b.id==='hgo')hangSet();
+ else if(d.hs){$('#hw').value=d.hs}
+ else if(b.id==='tgo')tabuStart();
+ else if(d.tb)tabuMark(d.tb);
+ else if(d.tswap)tabuSwap();
  else if(d.al){AT.lang=d.al;authDraw()}
  else if(d.am){AT.mode=d.am;AT.err='';if(AT.step==='check')return authShow('login');authDraw()}
  else if(d.role){AT.role=d.role;BK.name=$('#an')?.value.trim()||BK.name;authDraw()}
@@ -731,7 +896,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
  else if(b.id==='rs'){$('#rsrow').hidden=false;$('#rstxt').focus()}
  else if(b.id==='rsgo'){try{const d=JSON.parse($('#rstxt').value);if(!d.p)throw 0;S=fix(d);save();closeSheet();render();toast('Progression restaurée.')}catch{toast('Sauvegarde illisible.')}}
  else if(b.id==='reset'){if(!resetArm){resetArm=1;$('#sb').innerHTML=settingsHtml();return}S=fix({});save();resetArm=0;closeSheet();render();toast('Tout est remis à zéro.')}});
-document.addEventListener('submit',e=>{if(e.target.id==='af'){e.preventDefault();authSubmit()}});
+document.addEventListener('submit',e=>{if(e.target.id==='af'){e.preventDefault();authSubmit()}if(e.target.id==='tf2'){e.preventDefault();const g=gst(),x=$('#tg').value.trim();if(!x)return;$('#tg').value='';gPatch({g:{i:g.i,text:x.slice(0,60),t:Date.now()}});tone('tap')}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='inp'&&L&&!L.cur.ans)$('#go').disabled=!t.value.trim();
  else if(t.id==='qry'){qry=t.value;const p=t.selectionStart;render();const n=$('#qry');n.focus();n.setSelectionRange(p,p)}
@@ -740,7 +905,7 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id==='na'){S.na=t.checked?Date.now()+36e5:0;save();toast(t.checked?'Audio coupé pendant 1 h.':'Audio réactivé.')}
  else if(/^m[1-4]$/.test(t.id)){S[t.id]=t.value;save()}
  else if(t.dataset.cu){S.cult[t.dataset.cu]=t.checked?1:0;save();if(t.checked){tone('ok');fly('✓',t)}}});
-document.addEventListener('keydown',e=>{if(!$('#sheet').hidden&&e.key==='Escape')return closeSheet();if(!L||$('#ls').hidden)return;
+document.addEventListener('keydown',e=>{if(!$('#sheet').hidden&&e.key==='Escape')return closeSheet();if(GM.open){if(e.key==='Escape')gClose();else if(/^[1-4]$/.test(e.key)&&document.activeElement?.tagName!=='INPUT'){const c=$$('#gmb .ch button')[e.key-1];c&&!c.disabled&&c.click()}else if(/^[a-zçğıöşü]$/i.test(e.key)&&document.activeElement?.tagName!=='INPUT'){const k=$(`[data-hl="${trl(e.key)}"]`);k&&!k.disabled&&k.click()}return}if(!L||$('#ls').hidden)return;
  if(e.key==='Enter'){const g=$('#go');if(!g.hidden&&!g.disabled){e.preventDefault();g.click()}}
  else if(e.key==='Escape')closeLesson();
  else if(L.mode==='swipe'&&(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key===' ')){e.preventDefault();const top=$('.fc[data-k="0"]');if(!top)return;if(e.key===' ')top.classList.toggle('flip');else top.fling(e.key==='ArrowRight'?1:-1)}
@@ -762,6 +927,8 @@ const BK={kind:null,sb:null,space:null,role:null,code:null,name:'',
  async update(col,id,o){if(this.kind==='claude')return SH.db.doc(col+'/'+id).update(o);const{error}=await this.sb.from(col).update(toRow(col,o)).eq('id',id);if(error)throw error;refetch(col)},
  async del(col,id){if(this.kind==='claude')return SH.db.doc(col+'/'+id).delete();const{error}=await this.sb.from(col).delete().eq('id',id);if(error)throw error;refetch(col)},
  async setStats(o){if(this.kind==='claude')return SH.db.doc('shared/stats').set(o);await this.sb.from('stats').upsert({space_id:this.space,data:o,t:o.t})},
+ async gameSet(st){if(this.kind==='claude')return SH.db.doc('games/current').set(st);const{error}=await this.sb.from('games').upsert({space_id:this.space,state:st,t:st.t});if(error)throw error},
+ async gamePatch(p){if(this.kind==='claude')return SH.db.doc('games/current').update(p);const{error}=await this.sb.rpc('game_patch',{p_space:this.space,p_patch:p});if(error)throw error},
  async saveProgress(){if(this.kind==='claude'&&remote)return remote.set({json:JSON.stringify(S),t:S.t});if(this.kind==='supa')await this.sb.from('progress').upsert({user_id:SH.me,data:S,t:S.t})}};
 const toRow=(col,o)=>{const r={...o};delete r.by;if(col==='notes'&&'text' in r){r.body=r.text;delete r.text}if('at' in r){r.answered_at=r.at;delete r.at}if('aby' in r){r.answered_by=r.aby;delete r.aby}return r};
 const fromRow=r=>({...r,by:r.author,text:r.body,at:r.answered_at,aby:r.answered_by});
@@ -796,7 +963,8 @@ async function supaReady(session){if(!session)return authShow('login');SH.me=ses
  if(SH.owner){const{data}=await BK.sb.from('progress').select('data,t').eq('user_id',SH.me).maybeSingle();if(data&&(data.t||0)>(S.t||0)){S=fix(data.data);pickVoice();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}else if(!data||(data.t||0)<(S.t||0))scheduleSync()}
  await Promise.all(COLS.map(refetch));
  const st=async()=>{const{data}=await BK.sb.from('stats').select('data').eq('space_id',BK.space).maybeSingle();SH.stats=data?.data||null;if(!SH.owner)render()};await st();
- const ch=BK.sb.channel('space-'+BK.space);COLS.forEach(c=>ch.on('postgres_changes',{event:'*',schema:'public',table:c,filter:'space_id=eq.'+BK.space},()=>refetch(c)));ch.on('postgres_changes',{event:'*',schema:'public',table:'stats',filter:'space_id=eq.'+BK.space},st).subscribe();
+ const gf=async()=>{const{data}=await BK.sb.from('games').select('state').eq('space_id',BK.space).maybeSingle();const prev=SH.game;SH.game=data?.state||null;gameChanged(prev)};await gf();
+ const ch=BK.sb.channel('space-'+BK.space);ch.on('postgres_changes',{event:'*',schema:'public',table:'games',filter:'space_id=eq.'+BK.space},gf);COLS.forEach(c=>ch.on('postgres_changes',{event:'*',schema:'public',table:c,filter:'space_id=eq.'+BK.space},()=>refetch(c)));ch.on('postgres_changes',{event:'*',schema:'public',table:'stats',filter:'space_id=eq.'+BK.space},st).subscribe();
  render(1);if(SH.owner)setTimeout(pushStats,1500)}
 async function bootSupa(){BK.kind='supa';try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
  BK.sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const{data}=await BK.sb.auth.getSession();await supaReady(data.session)}catch(e){BK.kind=null;toast('Connexion à Supabase impossible. Mode solo.')}}
@@ -810,6 +978,7 @@ if(SUPA_ON)bootSupa();
  const [id,own]=await Promise.all([u.id(),u.isOwner()]);if(!id)return;SH.db=db;SH.me=id;SH.owner=own!==false;SH.ok=true;if(!SH.owner)tab='rayan';
  const re=()=>{if(!L)render()};
  ['words','songs','notes','asks'].forEach(c=>db.collection(c).onSnapshot(s=>{SH[c]=s.docs.map(d=>({...d.data(),id:d.id}));re()},()=>{}));
+ db.doc('games/current').onSnapshot(s=>{const prev=SH.game;SH.game=s.exists?{...s.data()}:null;gameChanged(prev)},()=>{});
  db.doc('shared/stats').onSnapshot(s=>{SH.stats=s.exists?s.data():null;if(!SH.owner||SH.preview)re()},()=>{});
  render();
  if(!SH.owner)return;
