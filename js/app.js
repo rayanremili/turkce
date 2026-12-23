@@ -3600,6 +3600,35 @@ const SUPABASE_KEY = (window.SENINLE && window.SENINLE.supabaseKey) || "";
     $("#np").value = "";
     toast("Mot de passe changé.", "star");
   }
+  async function spaceGo() {
+    const n = $("#an").value.trim();
+    if (!n) {
+      AT.err = tt("Écris ton prénom.", "Adını yaz.");
+      return authDraw();
+    }
+    const code = ($("#ac")?.value || "").trim().toUpperCase();
+    if (AT.role === "partner" && code.length !== 6) {
+      AT.err = tt("Le code fait 6 caractères.", "Kod 6 karakter olmalı.");
+      return authDraw();
+    }
+    BK.name = n;
+    const r = await authRun(() =>
+      AT.role === "learner"
+        ? BK.sb.rpc("create_space", { p_name: n })
+        : BK.sb.rpc("join_space", { p_code: code, p_name: n }),
+    );
+    if (!r) {
+      if (/code introuvable/i.test(AT.err))
+        AT.err = tt("Code introuvable. Vérifie-le avec Rayan.", "Kod bulunamadı. Rayan'a sor.");
+      else if (/function|schema cache/i.test(AT.err))
+        AT.err = tt(
+          "La base n'est pas prête : lance supabase/schema.sql dans le SQL Editor.",
+          "Veritabanı hazır değil.",
+        );
+      return authDraw();
+    }
+    await supaReady((await BK.sb.auth.getSession()).data.session);
+  }
   async function supaReady(session) {
     if (!session) return authShow("login");
     SH.me = session.user.id;
