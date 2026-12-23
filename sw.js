@@ -1,5 +1,5 @@
 // Cache hors ligne : l'app s'ouvre même sans réseau.
-const CACHE = "seninle-v2";
+const CACHE = "seninle-v3";
 const FILES = [
   "./",
   "index.html",
