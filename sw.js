@@ -1,11 +1,19 @@
 // Cache hors ligne : l'app s'ouvre même sans réseau.
-const CACHE = "seninle-v3";
+const CACHE = "seninle-v4";
 const FILES = [
   "./",
   "index.html",
   "css/style.css",
-  "js/app.js",
   "js/config.js",
+  "js/courses.js",
+  "js/app.js",
+  "js/streaks.js",
+  "js/notify.js",
+  "js/voices.js",
+  "js/duel.js",
+  "js/learn.js",
+  "js/home.js",
+  "js/main.js",
   "manifest.webmanifest",
   "favicon.ico",
   "icons/favicon.svg",
@@ -38,5 +46,36 @@ self.addEventListener("fetch", (e) => {
         return res;
       })
       .catch(() => caches.match(e.request).then((r) => r || caches.match("index.html"))),
+  );
+});
+
+// Notifications envoyées par la fonction "notify" de Supabase.
+self.addEventListener("push", (e) => {
+  let d = {};
+  try {
+    d = e.data ? e.data.json() : {};
+  } catch {
+    d = { body: e.data ? e.data.text() : "" };
+  }
+  e.waitUntil(
+    self.registration.showNotification(d.title || "Seninle", {
+      body: d.body || "",
+      icon: "icons/icon-192.png",
+      badge: "icons/icon-192.png",
+      tag: d.tag || "seninle",
+      renotify: true,
+      data: { url: d.url || "./" },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || "./", self.location.href).href;
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) if ("focus" in c) return c.focus();
+      return self.clients.openWindow(url);
+    }),
   );
 });
