@@ -1,5 +1,5 @@
 // Cache hors ligne : l'app s'ouvre même sans réseau.
-const CACHE = "seninle-v4";
+const CACHE = "seninle-v5";
 const FILES = [
   "./",
   "index.html",
@@ -13,6 +13,7 @@ const FILES = [
   "js/duel.js",
   "js/learn.js",
   "js/home.js",
+  "js/v2.js",
   "js/main.js",
   "manifest.webmanifest",
   "favicon.ico",

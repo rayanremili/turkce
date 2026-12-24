@@ -29,7 +29,8 @@ Seninle ("avec toi" en turc) est une app web pour apprendre le turc à deux. Je 
 - Mode "pas d'écoute" pour le métro
 - Quêtes du jour, badges, niveaux
 - Séries de jours avec gels de série (gagnés aux paliers 3, 7, 14, 30 jours...), meilleure série, série à deux et calendrier du mois
-- Rappel quotidien à l'heure choisie, notifications push sur le téléphone (voir [docs/notifications.md](docs/notifications.md))
+- Rappel quotidien à l'heure choisie, notifications push sur le téléphone, ou par l'app ntfy si le navigateur refuse (voir [docs/notifications.md](docs/notifications.md))
+- Parcours en 3 unités avec des coffres à ouvrir et des dessins d'Istanbul le long du chemin
 
 **Comptes**
 
@@ -40,7 +41,8 @@ Seninle ("avec toi" en turc) est une app web pour apprendre le turc à deux. Je 
 
 **Voix**
 
-- 7 personnages (Ayşe, Mehmet, Zeynep, Can, Elif, Emre et Nene) avec chacun sa voix, sa hauteur et son débit
+- 7 personnages (Mira, Mert, Eylül, Yaman, Sude, Selim et Ender) avec chacun sa voix, sa hauteur et son débit
+- Voix HD naturelles en option (Google Chirp 3 HD, gardées en cache), voir [docs/voix-hd.md](docs/voix-hd.md)
 - Ou une seule voix au choix parmi celles installées sur l'appareil
 
 **À deux**
@@ -98,7 +100,7 @@ Ensuite :
 
 Si la base a été créée avec une ancienne version du schéma, lancer `supabase/migrations/002_jeux.sql` pour ajouter les jeux.
 
-Pour les messages, les voix et les notifications, lancer aussi `supabase/migrations/003_notifications_voix.sql`, puis suivre [docs/notifications.md](docs/notifications.md).
+Pour les messages, les voix et les notifications, lancer aussi `supabase/migrations/003_notifications_voix.sql` puis `004_voix_hd_ntfy.sql`, puis suivre [docs/notifications.md](docs/notifications.md).
 
 ## Déployer
 
@@ -120,6 +122,7 @@ js/streaks.js       séries, gels, paliers
 js/notify.js        cloche, petits messages, rappels, push
 js/voices.js        enregistrements et prononciation
 js/duel.js          Düello et réactions dans les jeux
+js/v2.js            parcours, voix HD, plan B ntfy, boutons
 js/main.js          démarrage
 sw.js               cache hors ligne
 manifest.webmanifest

@@ -526,13 +526,13 @@ try {
 const clean = (t) => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, "").trim();
 // Les personnages : chacun a sa voix, sa hauteur et son débit.
 const CAST = [
-  { n: "Ayşe", g: "f", p: 1.1, r: 1, c: "#ff4f87" },
-  { n: "Mehmet", g: "m", p: 0.82, r: 0.95, c: "#2f8ae0" },
-  { n: "Zeynep", g: "f", p: 1.22, r: 1.06, c: "#c247c9" },
-  { n: "Can", g: "m", p: 0.92, r: 1.08, c: "#1f9d55" },
-  { n: "Elif", g: "f", p: 1.02, r: 0.92, c: "#f08c1a" },
-  { n: "Emre", g: "m", p: 0.74, r: 1, c: "#7a5cf0" },
-  { n: "Nene", g: "f", p: 0.92, r: 0.8, c: "#8d6e63" },
+  { n: "Mira", g: "f", p: 1.1, r: 1, c: "#ff4f87", hd: "Aoede" },
+  { n: "Mert", g: "m", p: 0.82, r: 0.95, c: "#2f8ae0", hd: "Puck" },
+  { n: "Eylül", g: "f", p: 1.22, r: 1.06, c: "#c247c9", hd: "Kore" },
+  { n: "Yaman", g: "m", p: 0.92, r: 1.08, c: "#1f9d55", hd: "Fenrir" },
+  { n: "Sude", g: "f", p: 1.02, r: 0.92, c: "#f08c1a", hd: "Leda" },
+  { n: "Selim", g: "m", p: 0.74, r: 1, c: "#7a5cf0", hd: "Charon" },
+  { n: "Ender", g: "f", p: 0.92, r: 0.85, c: "#8d6e63", hd: "Gacrux" },
 ];
 const FEM = /yelda|emel|filiz|seda|ayşe|ayse|zeynep|elif|female|kadın|f\b/i;
 const MAS = /ahmet|cem|tolga|kerem|mehmet|emre|male|erkek|m\b/i;
@@ -571,6 +571,7 @@ async function say(t, slow, btn, c) {
   ++sayN;
   if (herVoice(t, btn, slow)) return;
   const who = c === undefined ? (S.vmode === "one" ? null : curCast || pickCast()) : c;
+  if (await hdSay(t, slow, btn, who)) return;
   sayBrowser(t, slow, btn, who);
 }
 function castDemo(btn) {
@@ -955,7 +956,7 @@ const keysHtml =
     .join("") +
   "</div>";
 const spkBig = (slow = 1) =>
-  `<div class="play"><button class="pbtn" data-say="0" aria-label="Écouter">${I.spk}</button>${slow ? `<button class="slow" data-say="1" aria-label="Écouter lentement">0.6×</button>` : ""}</div>`;
+  `<div class="play"><button class="pbtn" data-say="0" aria-label="Écouter">${I.spk}</button>${slow ? `<button class="slow" data-say="1" aria-label="Écouter lentement">${I.turtle}</button>` : ""}</div>`;
 const KIND = {
   intro: "NOUVEAU",
   listen: "ÉCOUTE",
@@ -2708,7 +2709,7 @@ const settingsHtml =
   () => `<h2>Réglages</h2><div style="margin-top:8px"><div class="row"><span>Objectif quotidien</span><div class="seg" style="margin:0">${[30, 60, 100].map((n) => `<button data-goal="${n}" aria-pressed="${S.goal === n}">${n}</button>`).join("")}</div></div>
  <div style="padding:13px 0;border-top:1px solid var(--line)"><span style="font-weight:600">Voix</span>
  <div class="seg" style="margin:8px 0 6px"><button data-vm="cast" aria-pressed="${S.vmode !== "one"}">Plusieurs personnages</button><button data-vm="one" aria-pressed="${S.vmode === "one"}">Une seule voix</button></div>
- <small style="display:block;color:var(--soft)">${S.vmode !== "one" ? "Ayşe, Mehmet, Zeynep, Can, Elif, Emre et Nene parlent chacun à leur façon. Leur voix dépend de celles installées sur ton téléphone." : "Choisis la voix, de la plus naturelle à la plus robotique."}</small>
+ <small style="display:block;color:var(--soft)">${S.vmode !== "one" ? (hdOn() ? "Mira, Mert, Eylül, Yaman, Sude, Selim et Ender parlent avec des voix turques naturelles (voix HD)." : "Mira, Mert, Eylül, Yaman, Sude, Selim et Ender parlent chacun à leur façon. Leur voix dépend de celles installées sur ton téléphone.") : "Choisis la voix, de la plus naturelle à la plus robotique."}</small>
  ${S.vmode === "one" ? `<div class="vlist">${trVoices.map((x) => `<button data-bv="${esc(x.name)}" aria-pressed="${voice?.name === x.name}">${esc(x.name)}<small>${vrank(x) < 1 ? "naturelle" : vrank(x) < 2 ? "bonne" : "basique"}</small></button>`).join("")}</div>` : `<div class="cast">${CAST.map((c) => `<button data-cast="${CAST.indexOf(c)}" style="--c:${c.c}"><i>${c.n[0]}</i><span>${c.n}</span></button>`).join("")}</div>`}
  ${!trVoices.length ? `<p style="font-size:.9rem;margin-top:6px">${voiceKnown ? 'Aucune voix turque sur cet appareil. iPhone : Réglages > Accessibilité > Contenu énoncé > Voix > Turc, et prends les voix "améliorées". Android : Paramètres > Synthèse vocale > Google, télécharge le turc.' : "Voix du navigateur par défaut."}</p>` : `<p style="font-size:.85rem;margin-top:6px;color:var(--soft)">${trVoices.length} voix turque${trVoices.length > 1 ? "s" : ""} sur cet appareil. Sur ordinateur, Microsoft Edge propose des voix turques très naturelles.</p>`}
  <button class="ghost" id="vtest" style="margin-top:6px">Écouter</button></div>

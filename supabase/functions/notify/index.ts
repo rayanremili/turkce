@@ -4,11 +4,16 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
 const SECRET = Deno.env.get("NOTIFY_SECRET") ?? "";
-webpush.setVapidDetails(
-  Deno.env.get("VAPID_SUBJECT") ?? "mailto:contact@example.com",
-  Deno.env.get("VAPID_PUBLIC_KEY") ?? "",
-  Deno.env.get("VAPID_PRIVATE_KEY") ?? "",
-);
+// Sans clés VAPID, seules les notifications ntfy partent.
+try {
+  webpush.setVapidDetails(
+    Deno.env.get("VAPID_SUBJECT") ?? "mailto:contact@example.com",
+    Deno.env.get("VAPID_PUBLIC_KEY") ?? "",
+    Deno.env.get("VAPID_PRIVATE_KEY") ?? "",
+  );
+} catch {
+  // pas de push navigateur
+}
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
 type Sub = {
@@ -176,10 +181,40 @@ async function onCron() {
   }
 }
 
+// Rappels pour ceux qui utilisent l'app ntfy (les autres événements partent directement de l'app)
+async function onCronNtfy() {
+  const { data } = await db.from("ntfy").select("*").eq("rem_on", true);
+  for (const s of data ?? []) {
+    const n = localNow(s.tz || "Europe/Paris");
+    if (s.last_sent === n.day || n.min < s.rem_h * 60 + s.rem_m) continue;
+    const { data: st } = await db.from("stats").select("data").eq("space_id", s.space_id).maybeSingle();
+    const d = (st?.data ?? {}) as { day?: string; today?: number; streak?: number };
+    if (!(d.day === n.day && (d.today ?? 0) > 0)) {
+      const learner = s.role === "learner";
+      await fetch("https://ntfy.sh", {
+        method: "POST",
+        body: JSON.stringify({
+          topic: s.topic,
+          title: learner ? "Ta leçon t'attend" : "Rayan bugün çalışmadı",
+          message: learner
+            ? d.streak
+              ? `Ne casse pas ta série de ${d.streak} jours. 6 minutes suffisent.`
+              : "6 minutes de turc, c'est parti ?"
+            : 'Ona küçük bir "Hadi!" göndermek ister misin?',
+          tags: ["alarm_clock"],
+        }),
+      });
+    }
+    await db.from("ntfy").update({ last_sent: n.day }).eq("space_id", s.space_id).eq("user_id", s.user_id);
+  }
+}
+
 Deno.serve(async (req) => {
   if (!SECRET || req.headers.get("x-seninle-secret") !== SECRET) return new Response("non", { status: 401 });
   const p = await req.json().catch(() => ({}));
-  if (p.type === "cron") await onCron();
-  else if (p.type === "event") await onEvent(p);
+  if (p.type === "cron") {
+    await onCron();
+    await onCronNtfy();
+  } else if (p.type === "event") await onEvent(p);
   return new Response("ok");
 });

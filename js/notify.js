@@ -25,49 +25,41 @@ function events() {
     her = fromHer,
     pa = partner(),
     nm = otherName();
-  (SH.words || [])
-    .filter(her)
-    .forEach((w) =>
-      ev.push({
-        t: w.t,
-        c: "#ff4f87",
-        ic: "cards",
-        x: tx(`${nm} a ajouté "${w.tr}"`, `${nm} "${w.tr}" ekledi`),
-        go: pa ? "ekle" : "isinsu",
-      }),
-    );
-  (SH.notes || [])
-    .filter(her)
-    .forEach((n) =>
-      ev.push({
-        t: n.t,
-        c: "#ff4f87",
-        ic: "heart",
-        x: tx(`${nm} t'a laissé un mot`, `${nm} sana bir not bıraktı`),
-        go: pa ? "rayan" : "home",
-      }),
-    );
-  (SH.songs || [])
-    .filter(her)
-    .forEach((s) =>
-      ev.push({
-        t: s.t,
-        c: "#c247c9",
-        ic: "play",
-        x: tx(`Nouvelle chanson : ${s.title}`, `Yeni şarkı: ${s.title}`),
-        go: pa ? "ekle" : "isinsu",
-      }),
-    );
-  (SH.nudges || [])
-    .filter(her)
-    .forEach((n) =>
-      ev.push({
-        t: n.t,
-        c: "#f08c1a",
-        ic: "wave",
-        x: `${nm} ${tx("t'envoie", "sana gönderdi:")} ${(NUDGE[n.kind] || NUDGE.coucou)[pa ? "tr" : "fr"]} ${(NUDGE[n.kind] || NUDGE.coucou).e}`,
-      }),
-    );
+  (SH.words || []).filter(her).forEach((w) =>
+    ev.push({
+      t: w.t,
+      c: "#ff4f87",
+      ic: "cards",
+      x: tx(`${nm} a ajouté "${w.tr}"`, `${nm} "${w.tr}" ekledi`),
+      go: pa ? "ekle" : "isinsu",
+    }),
+  );
+  (SH.notes || []).filter(her).forEach((n) =>
+    ev.push({
+      t: n.t,
+      c: "#ff4f87",
+      ic: "heart",
+      x: tx(`${nm} t'a laissé un mot`, `${nm} sana bir not bıraktı`),
+      go: pa ? "rayan" : "home",
+    }),
+  );
+  (SH.songs || []).filter(her).forEach((s) =>
+    ev.push({
+      t: s.t,
+      c: "#c247c9",
+      ic: "play",
+      x: tx(`Nouvelle chanson : ${s.title}`, `Yeni şarkı: ${s.title}`),
+      go: pa ? "ekle" : "isinsu",
+    }),
+  );
+  (SH.nudges || []).filter(her).forEach((n) =>
+    ev.push({
+      t: n.t,
+      c: "#f08c1a",
+      ic: "wave",
+      x: `${nm} ${tx("t'envoie", "sana gönderdi:")} ${(NUDGE[n.kind] || NUDGE.coucou)[pa ? "tr" : "fr"]} ${(NUDGE[n.kind] || NUDGE.coucou).e}`,
+    }),
+  );
   (SH.asks || []).forEach((a) => {
     if (pa && !mine(a) && !a.a)
       ev.push({ t: a.t, c: "#2f8ae0", ic: "chat", x: `Rayan soruyor: ${a.q}`, go: "sorular" });

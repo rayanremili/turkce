@@ -57,3 +57,18 @@ on conflict (key) do update set value = excluded.value;
 | Rayan s'enregistre pour être noté, et quand la note arrive | l'autre                                        |
 | C'est ton tour dans un jeu                                 | celui qui doit jouer                           |
 | L'heure du rappel et pas encore de leçon                   | Rayan, et Işınsu (pour lui envoyer un "Hadi!") |
+
+## Plan B : l'app ntfy
+
+Si le navigateur refuse les notifications (navigateur intégré à WhatsApp ou Instagram, iPhone sans installation,
+autorisation bloquée), il y a une solution qui marche partout :
+
+1. Lance `supabase/migrations/004_voix_hd_ntfy.sql`.
+2. Chacun installe l'app gratuite **ntfy** (Android ou iPhone).
+3. Dans Seninle : Réglages > Plan B : app ntfy > Utiliser > Activer ntfy. L'app crée un nom secret et le copie.
+4. Dans ntfy : + > colle le nom > S'abonner.
+
+Les coucous, les mots, les questions, les voix et les tours de jeu arrivent alors sur le téléphone, sans clé VAPID
+et sans rien déployer. Les rappels quotidiens par ntfy passent par la fonction `notify` (étapes 3 et 4 ci-dessus).
+
+Le nom est long et tiré au hasard : garde-le pour toi, toute personne qui le connaît peut lire ces notifications.
